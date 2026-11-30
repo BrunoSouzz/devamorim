@@ -1,6 +1,7 @@
 <template>
-  <div class="min-h-screen bg-white text-slate-900 dark:bg-[#09090b] dark:text-white font-sans antialiased selection:bg-indigo-500/20 transition-colors duration-300">
-    <SiteCursor />
+  <div
+    class="min-h-screen bg-white text-slate-900 dark:bg-[#09090b] dark:text-white font-sans antialiased selection:bg-indigo-500/20 transition-colors duration-300"
+  >
     <Navbar
       :isDarkMode="isDarkMode"
       :is-project-open="Boolean(selectedProject)"
@@ -22,13 +23,15 @@
       <Contact id="contact" />
     </main>
 
-    <Footer class="bg-slate-950 dark:bg-[#09090b] border-t border-slate-900 dark:border-zinc-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-600 transition-colors duration-300"/>
+    <Footer
+      class="bg-slate-950 dark:bg-[#09090b] border-t border-slate-900 dark:border-zinc-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-600 transition-colors duration-300"
+    />
     <ProjectModal :project="selectedProject" @close="closeProject" />
   </div>
 </template>
 
 <script setup>
-import { ref, watch, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import Navbar from './components/navbar.vue'
 import Footer from './components/footer.vue'
 import Hero from './sections/hero.vue'
@@ -37,10 +40,20 @@ import Skills from './sections/skills.vue'
 import Projects from './sections/projects.vue'
 import Certificados from './sections/certificate.vue'
 import Contact from './sections/contact.vue'
-import SiteCursor from './components/sitecursor.vue'
 import ProjectModal from './components/projectmodal.vue'
 
-const isDarkMode = ref(true)
+const themeStorageKey = 'portfolio-theme'
+
+const loadTheme = () => {
+  try {
+    return localStorage.getItem(themeStorageKey) !== 'light'
+  } catch (error) {
+    console.warn('Theme preference could not be loaded from storage.', error)
+    return true
+  }
+}
+
+const isDarkMode = ref(loadTheme())
 const selectedProject = ref(null)
 
 const applyTheme = () => {
@@ -53,6 +66,11 @@ const applyTheme = () => {
 
 const onToggleTheme = () => {
   isDarkMode.value = !isDarkMode.value
+  try {
+    localStorage.setItem(themeStorageKey, isDarkMode.value ? 'dark' : 'light')
+  } catch (error) {
+    console.warn('Theme preference could not be saved to storage.', error)
+  }
   applyTheme()
 }
 
@@ -65,6 +83,4 @@ const closeProject = () => {
 }
 
 onMounted(applyTheme)
-
-watch(isDarkMode, applyTheme)
 </script>

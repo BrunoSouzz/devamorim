@@ -1,68 +1,66 @@
-# 🌐 DevAmorim — Portfólio Pessoal
+# DevAmorim — Portfólio Pessoal
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
-</p>
+Portfólio de Bruno Amorim com apresentação, competências, projetos, certificados e formas de contato.
 
-> Aplicação web desenvolvida para apresentar minha trajetória profissional, competências técnicas e os principais projetos desenvolvidos em Full Stack, Mobile e Automação.
+🔗 **Site:** [devamorim.vercel.app](https://devamorim.vercel.app)
 
-🔗 **Acesse o site ao vivo:** [devamorim.vercel.app](https://devamorim.vercel.app)
+## Tecnologias
 
----
+- [Vue 3](https://vuejs.org/) com Composition API
+- [Vite](https://vite.dev/) para desenvolvimento e build
+- [Tailwind CSS 4](https://tailwindcss.com/) pelo plugin oficial do Vite
+- JavaScript
 
-## 📋 Sumário
-
-- [Visão Geral](#-visão-geral)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Como Executar Localmente](#-como-executar-localmente)
-- [Deploy & Build](#-deploy--build)
-- [Autor](#-autor)
-
----
-
-## 🎨 Visão Geral
-
-O **DevAmorim** foi construído com foco em performance, acessibilidade e design responsivo. A interface é dividida em seções modulares para proporcionar uma navegação fluida ao visitante:
-
-- **Hero Section:** Apresentação inicial e síntese do meu perfil profissional.
-- **Projetos:** Exposição dos meus principais trabalhos com links diretos, repositórios e tecnologias utilizadas.
-- **Contato:** Canais diretos para conexões profissionais e envio de mensagens.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Core:** [Vue 3](https://vuejs.org/) (Composition API)
-- **Bundler / Build Tool:** [Vite](https://vitejs.dev/)
-- **Estilização:** [Tailwind CSS](https://tailwindcss.com/)
-- **Ícones & UI:** Feather / Lucide / FontAwesome
-- **Hospedagem & CI/CD:** [Vercel](https://vercel.com) / [Netlify](https://netlify.com)
-
----
-
-## 📂 Estrutura do Projeto
+## Estrutura
 
 ```text
 devamorim/
-├── public/                 # Arquivos estáticos (favicon, imagens, assets)
+├── public/
+│   ├── certificates/
+│   ├── BrunoCV.pdf
+│   └── favicon.ico
 ├── src/
 │   ├── assets/
-│   │   └── css/
-│   │       └── tailwind.css # Configuração principal de estilos do Tailwind
+│   │   ├── css/tailwind.css
+│   │   └── images/
 │   ├── components/
-│   │   ├── projectcard.vue  # Componente reutilizável para exibição de projetos
-│   │   └── footer.vue       # Rodapé do site com redes sociais
+│   │   ├── button.vue
+│   │   ├── certificatecard.vue
+│   │   ├── footer.vue
+│   │   ├── navbar.vue
+│   │   ├── projectcard.vue
+│   │   └── projectmodal.vue
 │   ├── sections/
-│   │   ├── hero.vue         # Seção de apresentação principal
-│   │   ├── projects.vue     # Seção com a listagem de projetos
-│   │   └── contact.vue      # Seção com informações e formulário de contato
-│   ├── App.vue              # Componente raiz da aplicação
-│   └── main.js              # Ponto de entrada (initialization do Vue)
-├── index.html               # Documento HTML principal
-├── tailwind.config.js       # Configurações do Tailwind CSS
-├── vite.config.js           # Configurações do Vite
-└── package.json             # Dependências e scripts do projeto
+│   │   ├── about.vue
+│   │   ├── certificate.vue
+│   │   ├── contact.vue
+│   │   ├── hero.vue
+│   │   ├── projects.vue
+│   │   └── skills.vue
+│   ├── App.vue
+│   └── main.js
+├── index.html
+├── vite.config.js
+└── package.json
+```
+
+O Tailwind CSS 4 é integrado em `vite.config.js` com `@tailwindcss/vite`. Os estilos globais e a variante de tema escuro ficam em `src/assets/css/tailwind.css`.
+
+## Executar localmente
+
+Requer uma versão do Node.js compatível com o campo `engines` do `package.json`.
+
+```sh
+npm install
+npm run dev
+```
+
+## Build e validação
+
+```sh
+npm run build
+npm run preview
+npm run lint
+```
+
+O deploy de produção é feito pela Vercel.

@@ -27,6 +27,7 @@ coverage
 *.tsbuildinfo
 
 .eslintcache
+docs
 
 # Cypress
 /cypress/videos/

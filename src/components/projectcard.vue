@@ -1,54 +1,65 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div
-    class="group flex flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-white/70 p-5 transition-colors duration-300 hover:border-indigo-500/50 dark:border-zinc-800 dark:bg-zinc-900/35 dark:hover:border-indigo-500/50"
+    class="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white/70 transition-colors duration-300 hover:border-indigo-500/50 dark:border-zinc-800 dark:bg-zinc-900/35 dark:hover:border-indigo-500/50"
     role="button"
     tabindex="0"
     @click="emit('open')"
     @keydown.enter="emit('open')"
     @keydown.space.prevent="emit('open')"
   >
-    <div>
-      <!-- Header do Card -->
-      <div class="mb-4 flex items-center select-none">
-        <span
-          class="font-mono text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200"
-        >
-          <span
-            class="h-1.5 w-1.5 rounded-full bg-slate-300 transition-colors group-hover:bg-indigo-500 dark:bg-zinc-700 dark:group-hover:bg-indigo-400"
-          ></span>
-          PROJECT_ARTIFACT
-        </span>
-
-      </div>
-
-      <!-- Título do Projeto (Identidade Mono) -->
-      <h3
-        class="mb-2 text-base font-mono font-bold text-slate-950 transition-colors duration-200 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400"
-      >
-        {{ title }}
-      </h3>
-
-      <!-- Descrição do Projeto -->
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-        {{ description }}
-      </p>
+    <div
+      v-if="image"
+      class="aspect-video overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-zinc-800 dark:bg-zinc-950"
+    >
+      <img
+        :src="image"
+        :alt="`Imagem do projeto ${title}`"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
     </div>
 
-    <!-- Footer: Dependências/Tags Técnicas com Syntax Highlighting -->
-    <div
-      class="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200 pt-4 font-mono text-[10px] dark:border-zinc-800"
-    >
-      <span
-        v-for="tag in tags"
-        :key="tag"
-        :class="[
-          'px-2 py-0.5 rounded border tracking-wide select-none transition-all duration-200 font-bold',
-          getThemeClass(tag),
-        ]"
+    <div class="flex flex-1 flex-col justify-between p-5">
+      <div>
+        <!-- Header do Card -->
+        <div class="mb-4 flex items-center select-none">
+          <span
+            class="font-mono text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200"
+          >
+            <span
+              class="h-1.5 w-1.5 rounded-full bg-slate-300 transition-colors group-hover:bg-indigo-500 dark:bg-zinc-700 dark:group-hover:bg-indigo-400"
+            ></span>
+            PROJECT_ARTIFACT
+          </span>
+        </div>
+
+        <!-- Título do Projeto (Identidade Mono) -->
+        <h3
+          class="mb-2 text-base font-mono font-bold text-slate-950 transition-colors duration-200 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400"
+        >
+          {{ title }}
+        </h3>
+
+        <!-- Descrição do Projeto -->
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+          {{ description }}
+        </p>
+      </div>
+
+      <div
+        class="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200 pt-4 font-mono text-[10px] dark:border-zinc-800"
       >
-        {{ tag }}
-      </span>
+        <span
+          v-for="tag in tags"
+          :key="tag"
+          :class="[
+            'px-2 py-0.5 rounded border tracking-wide select-none transition-all duration-200 font-bold',
+            getThemeClass(tag),
+          ]"
+        >
+          {{ tag }}
+        </span>
+      </div>
     </div>
   </div>
 </template>
@@ -68,6 +79,10 @@ defineProps({
   tags: {
     type: Array,
     default: () => [],
+  },
+  image: {
+    type: String,
+    default: '',
   },
 })
 

@@ -55,7 +55,7 @@ const certificates = ref([
     preview: "/certificates/preview_senai.png",
     link: "/certificates/Certificado_SENAI - python essentianls.pdf",
     linkType: "file",
-    skills: ["Python", "HTML", "CSS", "JavaScript", "PostgreSQL"]
+    skills: ["Python"]
   },
   {
     id: "3",
