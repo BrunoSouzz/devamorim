@@ -88,6 +88,7 @@ const myProjects = ref([
     description: 'Sistema full-stack de triagem fiscal e extração estruturada de dados financeiros em PDFs com FastAPI, Google Gemini (Structured Outputs + Model Fallback), Vue 3, TypeScript e exportação direta para Excel (.xlsx).',
     tags: ['Python', 'vue.js', 'Node.js', 'Vite', 'tailwindcss', 'TypeScript', 'FastAPI', 'Google Gemini API'],
     githubLink: 'https://github.com/BrunoSouzz/DocsFlow',
+    livelink: 'https://docsflow-xi.vercel.app/',
     image: expensemonitor,
     details: 'O DocFlow AI é um workspace de produtividade financeira projetado para eliminar a digitação manual de documentos fiscais. O usuário envia lotes de PDFs (ou testa instantaneamente via Live Demo), acompanha a extração paralela dos campos críticos — fornecedor, CNPJ, data de emissão, categoria e valor total —, audita itens sinalizados com baixa confiança e exporta uma planilha consolidada pronta para fechamento contábil ou ERP.',
   },
