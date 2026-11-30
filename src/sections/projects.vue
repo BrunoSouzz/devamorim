@@ -48,7 +48,7 @@ import neuroguiaImage from '@/assets/images/projects/neuroguia.png'
 import hypersafeImage from '@/assets/images/hypersafe.png'
 import fileorganizer from '@/assets/images/projects/fileorganizer.png'
 import expensemonitor from '@/assets/images/projects/expense.png'
-import docsflowImage from '@/assets/images/projects/docsflow.png'
+import docsflowImage from '@/assets/images/projects/DocFlow.png'
 
 const emit = defineEmits(['open-project'])
 
