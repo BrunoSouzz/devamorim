@@ -48,6 +48,7 @@ import neuroguiaImage from '@/assets/images/projects/neuroguia.png'
 import hypersafeImage from '@/assets/images/hypersafe.png'
 import fileorganizer from '@/assets/images/projects/fileorganizer.png'
 import expensemonitor from '@/assets/images/projects/expense.png'
+import docsflowImage from '@/assets/images/projects/docsflow.png'
 
 const emit = defineEmits(['open-project'])
 
@@ -89,7 +90,7 @@ const myProjects = ref([
     tags: ['Python', 'vue.js', 'Node.js', 'Vite', 'tailwindcss', 'TypeScript', 'FastAPI', 'Google Gemini API'],
     githubLink: 'https://github.com/BrunoSouzz/DocsFlow',
     livelink: 'https://docsflow-xi.vercel.app/',
-    image: expensemonitor,
+    image: docsflowImage,
     details: 'O DocFlow AI é um workspace de produtividade financeira projetado para eliminar a digitação manual de documentos fiscais. O usuário envia lotes de PDFs (ou testa instantaneamente via Live Demo), acompanha a extração paralela dos campos críticos — fornecedor, CNPJ, data de emissão, categoria e valor total —, audita itens sinalizados com baixa confiança e exporta uma planilha consolidada pronta para fechamento contábil ou ERP.',
   },
   {
