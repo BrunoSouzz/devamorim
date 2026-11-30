@@ -70,7 +70,6 @@ const myProjects = ref([
     description: 'Utilitário automatizado para organizar e categorizar arquivos em pastas de forma rápida e eficiente.',
     tags: ['Python', 'Automation', 'File Management', 'Utility'],
     githubLink: 'https://github.com/BrunoSouzz/file_organizer',
-    liveLink: 'https://file-organizer.vercel.app/',
     image: fileorganizer,
     details: 'Aplicação desenvolvida em Python para limpeza e estruturação automática de diretórios, facilitando a gestão e o agrupamento de arquivos por categorias.',
   },
